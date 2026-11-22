@@ -5,7 +5,8 @@ source "${0:A:h}/zsh_helpers.sh"
 export PATH=/opt/local/bin:/opt/local/sbin:$PATH
 
 # On Intel Macs where Homebrew is no longer supported, use MacPorts as a drop-in
-if [[ "$(uname -m)" == "x86_64" ]] && ! command -v brew &>/dev/null && command -v port &>/dev/null; then
+# Use whence -p to find the real brew binary, ignoring shell functions from prior sourcing
+if [[ "$(uname -m)" == "x86_64" ]] && ! whence -p brew &>/dev/null && command -v port &>/dev/null; then
   export PACKAGE_PREFIX="/opt/local"
   brew() {
     case "$1" in
