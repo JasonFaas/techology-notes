@@ -1,8 +1,19 @@
 function cdgitroot {
-  while (! ls | grep Volumes) && (! test -e .git)
+  # local, since callers such as gitpushall keep their own CURR_DIR
+  local initial_dir="$PWD"
+  local max_up=20
+  local up_count=0
+
+  echo "Proceeding to git root"
+  while ! test -e .git
   do
-    echo "Up Dir"
+    if [ "$up_count" -ge "$max_up" ]; then
+      echo "Error: no git root found within $max_up directories above $initial_dir, returning to it" >&2
+      cd "$initial_dir"
+      return 50
+    fi
     cd ../
+    up_count=$((up_count + 1))
   done
   echo "cd $(pwd)"
 }
@@ -13,9 +24,13 @@ alias gpa-c="gitpushall-checks"
 function gitpushall {
   CURR_DIR=$(pwd)
   cdgitroot
-  echo "Running pre-commit hooks"
-  echo "Pre-commit hooks completed"
-  git add . && git commit -m "$1" && git push
+  echo "git add ."
+  git add .
+  echo "git commit -m \"$1\""
+  git commit -m "$1"
+  echo "git push"
+  git push
+  echo "cd \"$CURR_DIR\""
   cd $CURR_DIR
 }
 
