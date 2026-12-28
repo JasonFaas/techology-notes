@@ -86,7 +86,7 @@ function teeout {
 alias tffmt="terraform-format-repo"
 function terraform-format-repo {
   CURR_DIR=$(pwd)
-  cdgitroot
+  cdgitroot || return
 
   echo "terraform fmt -recursive"
   terraform fmt -recursive | teeout "terraform-fmt-repo"

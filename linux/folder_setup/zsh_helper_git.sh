@@ -23,7 +23,7 @@ alias gpa-c="gitpushall-checks"
 
 function gitpushall {
   CURR_DIR=$(pwd)
-  cdgitroot
+  cdgitroot || return
   echo "git add ."
   git add .
   echo "git commit -m \"$1\""
@@ -36,7 +36,7 @@ function gitpushall {
 
 function gitpushall-checks {
   CURR_DIR=$(pwd)
-  cdgitroot
+  cdgitroot || return
   echo "Running pre-commit hooks"
 
   pre-commit run --from-ref origin/master --to-ref HEAD && echo "Pre-commit against branch completed"
