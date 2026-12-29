@@ -428,6 +428,7 @@ terraform destroy
 terraform import hmm something
 tf import aws_instance.web i-12345678 # example
 tf import aws_cloudwatch_metric_alarm.my_alarm my_alarm_name # example
+tf force-unlock id
 terraform state list # list all modules
 terraform state mv from to
 terraform state rm module.<fill_in_more_from_state_list> # remove a module, typically with prevent_destroy to skip over during tf destory
